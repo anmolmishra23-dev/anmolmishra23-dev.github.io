@@ -1,6 +1,9 @@
 # anmolmishra23-dev.github.io
 
-Personal portfolio website — built with Tailwind CSS, hosted on GitHub Pages.
+Personal portfolio website — a single static HTML page, hosted on GitHub Pages.
+The layout takes its cues from [developerFolio](https://github.com/saadpasta/developerFolio)
+(greeting, "what I do", experience cards, big projects, education, reach-out),
+rebuilt without React or a build step.
 
 ## About
 
@@ -16,9 +19,11 @@ development on Imagive AI at Ekaleido Innovations.
 ## Stack
 
 - HTML5
-- Tailwind CSS (compiled ahead of time, inlined into `index.html`)
-- Vanilla JavaScript (Intersection Observer for scroll reveals)
-- Google Fonts: Inter, JetBrains Mono
+- Hand-written CSS (custom properties for the light / dark themes) inlined in `index.html`
+- Vanilla JavaScript: dark-mode toggle (saved in `localStorage`), typewriter,
+  back-to-top button, Intersection Observer scroll reveals
+- Google Fonts: Montserrat, JetBrains Mono
+- Tech icons from [devicon](https://devicon.dev) and [Simple Icons](https://simpleicons.org) via jsDelivr
 
 ## Run locally
 
@@ -35,23 +40,22 @@ npx serve .
 
 Then visit `http://localhost:8000`.
 
-## Rebuilding the CSS
+## Editing
 
-Tailwind is **not** loaded from the Play CDN — that shipped a 407 KB
-runtime compiler and hurt Core Web Vitals. The stylesheet is compiled
-ahead of time and inlined into `index.html`.
+There is no build step. All styles live in the `<style>` block in `index.html`;
+colours are CSS custom properties on `:root` (light) and `[data-theme="dark"]`.
 
-After adding or changing any Tailwind class in the markup, regenerate it:
+The FAQ section's visible text must stay in sync with the `FAQPage` JSON-LD in
+the `<head>` — Google requires structured-data answers to match on-page content.
 
-```bash
-npx tailwindcss@3.4.17 -c tailwind.config.js -i src/input.css -o src/output.css --minify
-```
-
-Then paste the contents of `src/output.css` into the `<style>` block in
-`index.html` marked `Tailwind — compiled from tailwind.config.js`.
-
-Custom colours, fonts and the content glob live in `tailwind.config.js`.
-Hand-written CSS lives in the second `<style>` block and is not generated.
+Static assets: `Anmol-Mishra-Resume.pdf` (linked from the nav, hero and contact
+section — replace the file to update it) and `profile.jpg` (photo used on the
+About-me profile card), plus `logo-ekaleido.png` and
+`logo-riveyra.png` (company logos on the experience cards, taken from each
+company's official website). `shot-imagive.jpg` and `shot-dghrd.jpg` are
+homepage screenshots of the two live projects, shown in browser frames.
+`og-image.png` (1200×630) is the link-preview image for LinkedIn, WhatsApp, X etc.
+`404.html` is GitHub Pages' custom not-found page.
 
 ## Deploy
 
