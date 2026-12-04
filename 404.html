@@ -5,48 +5,50 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Page not found — Anmol Mishra</title>
   <meta name="robots" content="noindex" />
-  <meta name="theme-color" content="#55198b" />
+  <meta name="theme-color" content="#12263F" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;700&display=swap" rel="stylesheet" />
   <script>
     (function () {
       try {
-        var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var t = localStorage.getItem('theme');
+        if (t !== 'blueprint' && t !== 'paper') t = matchMedia('(prefers-color-scheme: light)').matches ? 'paper' : 'blueprint';
         document.documentElement.setAttribute('data-theme', t);
       } catch (e) {}
     })();
   </script>
   <style>
-    :root { --bg: #fff; --text: #111; --sub: #646c75; --accent: #55198b; --accent-hover: #8c43ce; --glow: #c4b5fd; }
-    [data-theme="dark"] { --bg: #171c28; --text: #fff; --sub: #a3abb8; --accent: #8c43ce; --accent-hover: #a66ae0; --glow: rgba(140, 67, 206, 0.45); }
+    :root, [data-theme="blueprint"] { --bg: #0E2036; --ink: #fff; --muted: #9FB3C8; --line: rgba(159,179,200,.45); --minor: rgba(94,234,212,.05); --major: rgba(94,234,212,.09); --accent: #5EEAD4; --accent-ink: #0B1A2E; }
+    [data-theme="paper"] { --bg: #F2F6F8; --ink: #12263F; --muted: #51637A; --line: rgba(18,38,63,.45); --minor: rgba(18,38,63,.045); --major: rgba(18,38,63,.08); --accent: #0F766E; --accent-ink: #fff; }
     * { box-sizing: border-box; margin: 0; }
     body {
-      min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 24px;
-      font-family: 'Montserrat', system-ui, sans-serif; background: var(--bg); color: var(--text);
-      background-image: radial-gradient(600px 400px at 50% 20%, var(--glow), transparent 70%);
+      min-height: 100vh; display: grid; place-items: center; padding: 24px;
+      font-family: 'IBM Plex Sans', system-ui, sans-serif; color: var(--ink); background-color: var(--bg);
+      background-image: linear-gradient(var(--major) 1px, transparent 1px), linear-gradient(90deg, var(--major) 1px, transparent 1px),
+                        linear-gradient(var(--minor) 1px, transparent 1px), linear-gradient(90deg, var(--minor) 1px, transparent 1px);
+      background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px;
     }
-    .code { font-family: 'JetBrains Mono', monospace; color: var(--sub); font-size: 15px; }
-    h1 { font-size: clamp(5rem, 18vw, 10rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; margin: 12px 0;
-         background: linear-gradient(120deg, #55198b, #8c43ce 45%, #645beb); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    [data-theme="dark"] h1 { background-image: linear-gradient(120deg, #c4b5fd, #f0abfc 50%, #a5b4fc); }
-    p.lead { font-size: 1.25rem; color: var(--sub); max-width: 460px; margin: 0 auto; line-height: 1.6; }
-    .ufo { font-size: 3.5rem; display: inline-block; animation: hover 3s ease-in-out infinite; }
-    @keyframes hover { 50% { transform: translateY(-12px) rotate(-6deg); } }
-    a.btn { display: inline-block; margin-top: 32px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600;
-            padding: 13px 26px; border-radius: 6px; transition: background-color 0.2s, transform 0.2s; }
-    a.btn:hover { background: var(--accent-hover); transform: translateY(-3px); }
-    @media (prefers-reduced-motion: reduce) { .ufo { animation: none; } }
+    main { border: 1px solid var(--line); padding: 48px 44px; max-width: 560px; position: relative; }
+    main::before, main::after { content: '+'; position: absolute; font-family: 'IBM Plex Mono', monospace; color: var(--line); font-size: 16px; line-height: 1; }
+    main::before { top: -9px; left: -6px; } main::after { bottom: -9px; right: -6px; }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+    .k { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+    h1 { font-size: clamp(4.5rem, 16vw, 8rem); font-weight: 700; letter-spacing: -.05em; line-height: 1; margin: 14px 0 10px; }
+    h1 span { color: var(--accent); }
+    p.lead { color: var(--muted); font-size: 1.1rem; line-height: 1.6; }
+    a.btn { display: inline-block; margin-top: 30px; padding: 12px 20px; border-radius: 2px; background: var(--accent); color: var(--accent-ink);
+            font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+    a.btn:hover { outline: 1px solid var(--accent); outline-offset: 3px; }
   </style>
 </head>
 <body>
   <main>
-    <span class="ufo" role="img" aria-label="flying saucer">🛸</span>
-    <p class="code">// Route::fallback()</p>
-    <h1>404</h1>
-    <p class="lead">This page wandered off into the void. The rest of the portfolio is right where it should be.</p>
-    <a class="btn" href="/">← Take me home</a>
+    <p class="k mono">Sheet not found · error 404</p>
+    <h1>404<span>.</span></h1>
+    <p class="lead">This sheet isn't in the drawing set. The rest of the portfolio is right where it should be.</p>
+    <a class="btn" href="/">← Back to the portfolio</a>
   </main>
 </body>
 </html>

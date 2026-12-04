@@ -1,9 +1,9 @@
 # anmolmishra23-dev.github.io
 
 Personal portfolio website — a single static HTML page, hosted on GitHub Pages.
-The layout takes its cues from [developerFolio](https://github.com/saadpasta/developerFolio)
-(greeting, "what I do", experience cards, big projects, education, reach-out),
-rebuilt without React or a build step.
+The design is an engineering-drawing "blueprint": drafting grid, numbered
+sheets (`01 / about` …), a title block, project plates and a code-card hero.
+It has two themes, blueprint (navy) and paper (light). No framework, no build step.
 
 ## About
 
@@ -19,11 +19,10 @@ development on Imagive AI at Ekaleido Innovations.
 ## Stack
 
 - HTML5
-- Hand-written CSS (custom properties for the light / dark themes) inlined in `index.html`
-- Vanilla JavaScript: dark-mode toggle (saved in `localStorage`), typewriter,
-  back-to-top button, Intersection Observer scroll reveals
-- Google Fonts: Montserrat, JetBrains Mono
-- Tech icons from [devicon](https://devicon.dev) and [Simple Icons](https://simpleicons.org) via jsDelivr
+- Hand-written CSS (custom properties for the blueprint / paper themes) inlined in `index.html`
+- Vanilla JavaScript: theme toggle (saved in `localStorage`), typewriter,
+  active-section nav, copy-email, resume download, Intersection Observer reveals
+- Google Fonts: IBM Plex Sans, IBM Plex Mono
 
 ## Run locally
 
@@ -43,15 +42,15 @@ Then visit `http://localhost:8000`.
 ## Editing
 
 There is no build step. All styles live in the `<style>` block in `index.html`;
-colours are CSS custom properties on `:root` (light) and `[data-theme="dark"]`.
+colours are CSS custom properties on `[data-theme="blueprint"]` and `[data-theme="paper"]`.
 
 The FAQ section's visible text must stay in sync with the `FAQPage` JSON-LD in
 the `<head>` — Google requires structured-data answers to match on-page content.
 
 Static assets: `Anmol-Mishra-Resume.pdf` (linked from the nav, hero and contact
-section — replace the file to update it) and `profile.jpg` (photo used on the
-About-me profile card), plus `logo-ekaleido.png` and
-`logo-riveyra.png` (company logos on the experience cards, taken from each
+section — replace the file to update it) and `profile.jpg` (photo in the About
+title block), plus `logo-ekaleido.png` and
+`logo-riveyra.png` (company logos in the experience section, taken from each
 company's official website). `shot-imagive.jpg` and `shot-dghrd.jpg` are
 homepage screenshots of the two live projects, shown in browser frames.
 `og-image.png` (1200×630) is the link-preview image for LinkedIn, WhatsApp, X etc.
