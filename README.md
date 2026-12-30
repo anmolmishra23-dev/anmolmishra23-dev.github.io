@@ -51,8 +51,8 @@ Static assets: `Anmol-Mishra-Resume.pdf` (linked from the nav, hero and contact
 section — replace the file to update it) and `profile.jpg` (photo in the About
 title block), plus `logo-ekaleido.png` and
 `logo-riveyra.png` (company logos in the experience section, taken from each
-company's official website). `shot-imagive.jpg` and `shot-dghrd.jpg` are
-homepage screenshots of the two live projects, shown in browser frames.
+company's official website). `shot-imagive.jpg`, `shot-traffix.jpg` and `shot-dghrd.jpg` are
+homepage screenshots of the live projects, shown in browser frames.
 `og-image.png` (1200×630) is the link-preview image for LinkedIn, WhatsApp, X etc.
 `404.html` is GitHub Pages' custom not-found page.
 
